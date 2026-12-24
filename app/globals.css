@@ -40,9 +40,6 @@
   a {
     color: var(--link);
     text-decoration: none;
-    text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
-    text-underline-offset: 0.18em;
-    text-decoration-thickness: 1px;
   }
 
   :focus-visible {
@@ -96,7 +93,12 @@
 .theme-switch:disabled { cursor: default; }
 
 .site-main { padding-block: 3.5rem 4.5rem; }
-.site-main a { text-decoration-line: underline; }
+.site-main a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
 .paper-list { list-style: none; }
 .paper-list li { padding-block: 0.7rem; border-bottom: 1px solid var(--rule); line-height: 1.6; }
 .paper-list li:first-child { border-top: 1px solid var(--rule); }

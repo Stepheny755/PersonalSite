@@ -15,11 +15,11 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <Link href="/" className="site-name !no-underline">Stephen Yang</Link>
+      <Link href="/" className="site-name">Stephen Yang</Link>
       <div className="header-actions">
         <nav aria-label="Main navigation">
           {pages.map(({ href, label }) => (
-            <Link key={href} href={href} className="!no-underline" aria-current={pathname === href ? "page" : undefined}>
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
               {label}
             </Link>
           ))}
