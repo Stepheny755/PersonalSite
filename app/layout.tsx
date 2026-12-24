@@ -4,6 +4,11 @@ import { Providers } from "./components/providers";
 import Footer from "./components/footer";
 import Header from "./components/header";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Stephen Yang",
   description: "Stephen Yang — engineering, microrobotics, and a few other interests.",
