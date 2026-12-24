@@ -1,43 +1,31 @@
-import { promises as fs } from 'fs';
-import path from 'path';
-import { Table } from './table';
+import type { Metadata } from "next";
+import { promises as fs } from "fs";
+import path from "path";
+import { Table } from "./table";
+
+export const metadata: Metadata = { title: "Course notes · Stephen Yang" };
 
 export default async function Notes() {
-
-  const notesDirectory = path.join(process.cwd(), 'public/docs/notes');
+  const notesDirectory = path.join(process.cwd(), "public/docs/notes");
   const filenames = await fs.readdir(notesDirectory);
+  const groups: Record<string, string[]> = {};
 
-  const sortedFilenames: string[][] = [];
+  for (const filename of filenames.sort()) {
+    const match = filename.match(/^[A-Z]+(\d{3,4})_.*\.pdf$/i);
+    if (!match) continue;
 
-  filenames.forEach(fn => {
-    const match = fn.match(/\d+/);
-    let leadingNumber: number;
-    if (match && match[0].length === 4) {
-      leadingNumber = parseInt(match[0].substring(0, 2));
-    } else if (match && match[0].length === 3) {
-      leadingNumber = parseInt(match[0].substring(0, 1));
-    } else {
-      leadingNumber = 0;
-    }
-    if (!sortedFilenames[leadingNumber]) {
-      sortedFilenames[leadingNumber] = [];
-    }
-    sortedFilenames[leadingNumber].push(fn);
-  });
-
-  sortedFilenames.forEach(arr => {
-    if (arr) {
-      arr.sort();
-    }
-  });
+    const level = String(Math.floor(Number(match[1]) / 100));
+    (groups[level] ??= []).push(filename);
+  }
 
   return (
-    <div className="bg-l_body dark:bg-d_body">
-      <div className="mx-auto w-full max-w-screen-xl px-2 lg:px-22 md:px-16 sm:px-10">
-        <div className="container text-stone-800 dark:text-stone-100">
-          {<Table fns={sortedFilenames}></Table>}
-        </div>
-      </div>
-    </div >
+    <main id="main-content" className="site-main">
+      <h1>Course notes</h1>
+      <p className="page-intro">
+        Notes and cheatsheets from my time studying computer engineering at the
+        University of Toronto.
+      </p>
+      <Table fns={groups} />
+    </main>
   );
 }
