@@ -10,6 +10,8 @@
   --link: #315c91;
   --rule: #dfe2e6;
   --selection: #e2ebf6;
+  --highlight: #f2e8d4;
+  --highlight-ink: #292524;
   --font-serif: Georgia, "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -37,13 +39,11 @@
 
   a {
     color: var(--link);
-    text-decoration: underline;
+    text-decoration: none;
     text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
     text-underline-offset: 0.18em;
     text-decoration-thickness: 1px;
   }
-
-  a:hover { text-decoration-color: currentColor; }
 
   :focus-visible {
     outline: 2px solid var(--link);
@@ -76,12 +76,12 @@
 }
 
 .site-name { font-size: 1.35rem; letter-spacing: -0.025em; }
-.site-name, .site-header nav a { color: var(--ink); text-decoration: none; }
+.site-name, .site-header nav a { color: var(--ink); }
 .header-actions { display: flex; align-items: center; gap: 1.25rem; }
 .site-header nav { display: flex; gap: 1.5rem; }
 .site-header nav, .site-footer, .theme-switch { font-family: var(--font-sans); font-size: 0.8rem; }
 .site-header nav a { color: var(--muted); }
-.site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--ink); }
+.site-header nav a:where([aria-current="page"]) { color: var(--ink); }
 
 .theme-switch {
   display: grid;
@@ -96,6 +96,7 @@
 .theme-switch:disabled { cursor: default; }
 
 .site-main { padding-block: 3.5rem 4.5rem; }
+.site-main a { text-decoration-line: underline; }
 .paper-list { list-style: none; }
 .paper-list li { padding-block: 0.7rem; border-bottom: 1px solid var(--rule); line-height: 1.6; }
 .paper-list li:first-child { border-top: 1px solid var(--rule); }
@@ -120,8 +121,13 @@
   line-height: 1.8;
 }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
-.site-footer a { color: var(--muted); text-decoration: none; }
-.site-footer a:hover { color: var(--link); text-decoration: underline; }
+.site-footer a { color: var(--muted); }
+
+.site-shell a:hover,
+.site-shell a:focus-visible {
+  background-color: var(--highlight);
+  color: var(--highlight-ink);
+}
 
 .skip-link { position: absolute; top: -5rem; padding: 0.5rem 0.75rem; background: var(--background); z-index: 10; }
 .skip-link:focus { top: 0.5rem; }

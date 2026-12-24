@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="site-footer">
       <span>&copy; {new Date().getFullYear()} Stephen Yang</span>
       <nav aria-label="Elsewhere">
-        {links.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
+        {links.map(({ href, label }) => <a key={href} href={href} className="!no-underline">{label}</a>)}
       </nav>
     </footer>
   );
