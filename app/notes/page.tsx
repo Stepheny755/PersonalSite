@@ -3,11 +3,6 @@ import { promises as fs } from "fs";
 import path from "path";
 import { Table } from "./table";
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
-
 export const metadata: Metadata = { title: "Course notes · Stephen Yang" };
 
 export default async function Notes() {
