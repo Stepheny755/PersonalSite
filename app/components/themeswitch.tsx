@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
+// Hydration only needs the server/client snapshots; there are no store updates.
+const subscribe = () => () => {};
+
 export default function ThemeSwitch() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
-
-  useEffect(() => setMounted(true), []);
 
   return (
     <button
