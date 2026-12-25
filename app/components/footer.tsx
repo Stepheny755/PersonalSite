@@ -1,6 +1,23 @@
+// Resume and CV icons: Bootstrap Icons (MIT), license in public/icons/bootstrap/LICENSE.
 const links = [
-  { href: "/docs/resume.pdf", label: "Resume" },
-  { href: "/docs/CV.pdf", label: "CV" },
+  {
+    href: "/docs/resume.pdf",
+    label: "Resume",
+    icon: (
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm9 1.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 0-1h-4a.5.5 0 0 0-.5.5M9 8a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 0-1h-4A.5.5 0 0 0 9 8m1 2.5a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 0-1h-3a.5.5 0 0 0-.5.5m-1 2C9 10.567 7.21 9 5 9c-2.086 0-3.8 1.398-3.984 3.181A1 1 0 0 0 2 13h6.96q.04-.245.04-.5M7 6a2 2 0 1 0-4 0 2 2 0 0 0 4 0"/>
+      </svg>
+    ),
+  },
+  {
+    href: "/docs/CV.pdf",
+    label: "CV",
+    icon: (
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0m2 5.755V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-.245S4 12 8 12s5 1.755 5 1.755"/>
+      </svg>
+    ),
+  },
   {
     href: "https://github.com/Stepheny755",
     label: "GitHub",
@@ -40,11 +57,11 @@ export default function Footer() {
           <a
             key={link.href}
             href={link.href}
-            className={"icon" in link ? "footer-profile" : undefined}
+            className="footer-profile"
             aria-label={link.label}
             title={link.label}
           >
-            {"icon" in link ? link.icon : link.label}
+            {link.icon}
           </a>
         ))}
       </nav>
