@@ -122,8 +122,10 @@
   color: var(--muted);
   line-height: 1.8;
 }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; }
 .site-footer a { color: var(--muted); }
+.footer-profile { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; }
+.footer-profile svg { width: 1rem; height: 1rem; fill: currentColor; }
 
 .site-shell a:hover,
 .site-shell a:focus-visible {
