@@ -6,7 +6,6 @@ import ThemeSwitcher from "./themeswitch";
 
 const pages = [
   { href: "/", label: "Home" },
-  { href: "/portfolio", label: "Portfolio" },
   { href: "/notes", label: "Notes" },
 ];
 
